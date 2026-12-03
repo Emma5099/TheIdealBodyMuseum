@@ -1,0 +1,7 @@
+/museum/*.glb
+  Content-Type: model/gltf-binary
+  Cache-Control: public, max-age=604800
+/museum/videos/*
+  Cache-Control: public, max-age=604800
+/assets/*
+  Cache-Control: public, max-age=604800
