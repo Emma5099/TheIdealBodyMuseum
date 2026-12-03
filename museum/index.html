@@ -6,60 +6,54 @@
 <title>The Ideal Is Made Up</title>
 <meta name="description" content="A walkable virtual museum of women's body ideals, 1600 to 2030.">
 <meta property="og:image" content="../assets/img/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ec4a2b'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d23c2c'/%3E%3C/svg%3E">
 <style>
-  :root { --ink:#141414; --paper:#ffffff; --mute:#6d6a64; --line:rgba(20,20,20,.14);
-    --display:'Inter Tight','Helvetica Neue',Arial,sans-serif; --body:'Space Grotesk',sans-serif;
-    --mono:'Space Mono',ui-monospace,Menlo,monospace; }
+  :root { --ink:#141414; --paper:#f6f5f2; --mute:#8a8780; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { height:100%; overflow:hidden; background:#111; color:var(--ink);
-    font-family:var(--display); -webkit-font-smoothing:antialiased; }
+    font-family:"Helvetica Neue", Helvetica, Arial, sans-serif; -webkit-font-smoothing:antialiased; }
   canvas#view { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
-  a:focus-visible, button:focus-visible { outline:2px solid var(--ink); outline-offset:3px; }
 
   /* intro / loading */
   #intro { position:fixed; inset:0; background:var(--paper); display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:28px; z-index:20; transition:opacity .8s; text-align:center; padding:24px; }
   #intro.hide { opacity:0; pointer-events:none; }
-  #intro h1 { font-weight:300; font-size:clamp(2.2rem,6vw,4.4rem); line-height:1.05; letter-spacing:-.03em; }
-  #intro p { font-size:clamp(.95rem,1.6vw,1.1rem); max-width:30em; line-height:1.6; }
-  #bar { width:220px; height:1px; background:var(--line); }
+  #intro h1 { font-weight:400; font-size:clamp(28px,5vw,56px); letter-spacing:.02em; }
+  #intro p { color:var(--mute); font-size:14px; max-width:420px; line-height:1.6; }
+  #bar { width:220px; height:1px; background:#ddd; }
   #bar i { display:block; height:100%; width:0; background:var(--ink); transition:width .2s; }
-  #enter { border:1px solid var(--ink); background:none; padding:0 34px; min-height:46px; font-family:var(--body); font-size:.72rem; font-weight:600;
-    letter-spacing:.18em; text-transform:uppercase; cursor:pointer; opacity:.25; pointer-events:none; transition:opacity .4s, background .2s, color .2s; color:var(--ink); }
+  #enter { border:1px solid var(--ink); background:none; padding:12px 34px; font:inherit; font-size:13px;
+    letter-spacing:.18em; text-transform:uppercase; cursor:pointer; opacity:.25; pointer-events:none; transition:opacity .4s; }
   #enter.ready { opacity:1; pointer-events:auto; }
   #enter:hover { background:var(--ink); color:var(--paper); }
-  .keys { font-family:var(--mono); font-size:.72rem; color:var(--mute); letter-spacing:.02em; }
+  .keys { font-size:12px; color:var(--mute); letter-spacing:.04em; }
 
   /* era card */
-  #card { position:fixed; left:24px; bottom:24px; max-width:340px; background:var(--paper); border:1px solid var(--ink);
-    padding:20px 22px; z-index:10;
+  #card { position:fixed; left:24px; bottom:24px; max-width:340px; background:rgba(246,245,242,.92);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:20px 22px; z-index:10;
     opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s; pointer-events:none; }
   #card.on { opacity:1; transform:none; }
-  #card .y { font-family:var(--mono); font-size:.72rem; letter-spacing:.04em; color:var(--mute); }
-  #card h2 { font-weight:300; font-size:1.6rem; letter-spacing:-.02em; line-height:1.1; margin:4px 0 10px; }
-  #card p { font-size:.9rem; line-height:1.55; }
+  #card .y { font-size:12px; letter-spacing:.18em; color:var(--mute); text-transform:uppercase; }
+  #card h2 { font-weight:400; font-size:22px; margin:4px 0 10px; }
+  #card p { font-size:14px; line-height:1.55; }
 
   /* sliders (YOU room) */
-  #sliders { position:fixed; right:24px; bottom:24px; width:260px; background:var(--paper); border:1px solid var(--ink);
-    padding:18px 20px; z-index:11;
+  #sliders { position:fixed; right:24px; bottom:24px; width:260px; background:rgba(246,245,242,.92);
+    backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); padding:18px 20px; z-index:11;
     opacity:0; pointer-events:none; transition:opacity .5s; }
   #sliders.on { opacity:1; pointer-events:auto; }
-  #sliders h3 { font-weight:600; font-size:.68rem; letter-spacing:.18em; text-transform:uppercase; margin-bottom:12px; }
-  #sliders label { display:flex; justify-content:space-between; font-family:var(--mono); font-size:.72rem; color:var(--mute); margin-top:10px; }
+  #sliders h3 { font-weight:400; font-size:13px; letter-spacing:.16em; text-transform:uppercase; margin-bottom:12px; }
+  #sliders label { display:flex; justify-content:space-between; font-size:12px; color:var(--mute); margin-top:10px; }
   #sliders input { width:100%; accent-color:#141414; }
-  #sliders .hint { font-family:var(--mono); font-size:.68rem; line-height:1.5; color:var(--mute); margin-top:12px; }
+  #sliders .hint { font-size:11px; color:var(--mute); margin-top:12px; }
 
   /* minimap + hint */
   #map { position:fixed; right:24px; top:24px; width:120px; height:120px; z-index:10; opacity:.9; }
-  #home { position:fixed; left:20px; top:18px; z-index:25; color:var(--ink); font-family:var(--body); font-size:.95rem; letter-spacing:.02em; text-decoration:none;
-    background:var(--paper); padding:8px 14px; border:1px solid var(--ink); }
+  #home { position:fixed; left:20px; top:18px; z-index:25; color:var(--ink); font-size:13px; text-decoration:none;
+    background:rgba(246,245,242,.85); padding:8px 14px; }
   #home:hover { background:var(--ink); color:var(--paper); }
-  #hint { position:fixed; left:50%; top:22px; transform:translateX(-50%); color:#fff; font-family:var(--mono); font-size:.72rem;
-    letter-spacing:.02em; background:rgba(0,0,0,.45); padding:7px 14px; border-radius:20px; z-index:10;
+  #hint { position:fixed; left:50%; top:22px; transform:translateX(-50%); color:#fff; font-size:12px;
+    letter-spacing:.06em; background:rgba(0,0,0,.35); padding:7px 14px; border-radius:20px; z-index:10;
     transition:opacity .6s; pointer-events:none; }
   #hint.off { opacity:0; }
 

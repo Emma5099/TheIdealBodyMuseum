@@ -346,9 +346,9 @@ function drawMap() {
   mc.fillStyle = '#8a8780';
   for (const e of ERAS) if (e.center) { mc.beginPath(); mc.arc(cx + e.center.x * k, cx + e.center.z * k, 4, 0, 7); mc.fill(); }
   const px = cx + player.x * k, pz = cx + player.z * k;
-  mc.fillStyle = '#ec4a2b';
+  mc.fillStyle = '#d23c2c';
   mc.beginPath(); mc.arc(px, pz, 7, 0, 7); mc.fill();
-  mc.strokeStyle = '#ec4a2b'; mc.lineWidth = 3;
+  mc.strokeStyle = '#d23c2c'; mc.lineWidth = 3;
   mc.beginPath(); mc.moveTo(px, pz); mc.lineTo(px - Math.sin(player.yaw) * 18, pz - Math.cos(player.yaw) * 18); mc.stroke();
 }
 
