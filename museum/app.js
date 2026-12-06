@@ -339,16 +339,16 @@ const map = document.getElementById('map'), mc = map.getContext('2d');
 function drawMap() {
   const W = map.width, k = (W / 2 - 8) / R_OUT, cx = W / 2;
   mc.clearRect(0, 0, W, W);
-  mc.fillStyle = 'rgba(246,245,242,.85)';
+  mc.fillStyle = 'rgba(255,255,255,.92)';
   mc.beginPath(); mc.arc(cx, cx, W / 2 - 2, 0, 7); mc.fill();
   mc.strokeStyle = '#141414'; mc.lineWidth = 2;
   for (const r of [R_OUT, R_IN]) { mc.beginPath(); mc.arc(cx, cx, r * k, 0, 7); mc.stroke(); }
   mc.fillStyle = '#8a8780';
   for (const e of ERAS) if (e.center) { mc.beginPath(); mc.arc(cx + e.center.x * k, cx + e.center.z * k, 4, 0, 7); mc.fill(); }
   const px = cx + player.x * k, pz = cx + player.z * k;
-  mc.fillStyle = '#d23c2c';
-  mc.beginPath(); mc.arc(px, pz, 7, 0, 7); mc.fill();
-  mc.strokeStyle = '#d23c2c'; mc.lineWidth = 3;
+  mc.fillStyle = '#141414';
+  mc.beginPath(); mc.arc(px, pz, 6, 0, 7); mc.fill();
+  mc.strokeStyle = '#141414'; mc.lineWidth = 2;
   mc.beginPath(); mc.moveTo(px, pz); mc.lineTo(px - Math.sin(player.yaw) * 18, pz - Math.cos(player.yaw) * 18); mc.stroke();
 }
 
