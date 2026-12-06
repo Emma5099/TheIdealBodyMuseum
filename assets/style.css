@@ -50,13 +50,18 @@ p a, li a, dd a, .go a, .miss a {
 p a:hover, li a:hover, dd a:hover, .go a:hover, .miss a:hover { text-decoration-color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* home: the body changes in place, then the sentence and the museum */
+/* home: one body, the year under it, the sentence beside it */
+.home { justify-content: center; }
+.home .page {
+  width: min(var(--max), 100%); margin: 0 auto; padding: 0 max(16px, 5vw);
+}
+.home h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
 .intro {
-  display: grid; grid-template-columns: clamp(132px, 16vw, 190px) minmax(0, 1fr);
-  align-items: center; column-gap: clamp(28px, 5vw, 72px);
+  display: grid; grid-template-columns: auto minmax(0, 1fr);
+  align-items: center; column-gap: clamp(28px, 5vw, 80px);
 }
 .morph { margin: 0; }
-.morph-stage { position: relative; width: 100%; aspect-ratio: 420 / 670; }
+.morph-stage { position: relative; height: min(52vh, 420px); aspect-ratio: 420 / 670; }
 .morph-stage img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; object-position: center bottom;
@@ -64,28 +69,12 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 }
 .morph-stage img.is-on { opacity: 1; }
 .morph figcaption {
-  margin-top: 8px; text-align: center;
+  margin-top: 10px; text-align: center;
   font-family: var(--mono); font-size: .75rem; color: var(--mute);
-}
-.home .page {
-  flex: 1; display: flex; flex-direction: column; justify-content: center;
-  max-width: var(--max); width: 100%; margin: 0 auto; padding: clamp(8px, 2vh, 24px) max(16px, 5vw) 0;
 }
 .go { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; }
 .go a { text-decoration: none; border-bottom: 1px solid rgba(20, 20, 20, .35); padding-bottom: 1px; }
 .go a:hover { border-bottom-color: var(--ink); }
-.clip { margin: clamp(20px, 4vh, 40px) 0 clamp(16px, 3vh, 28px); display: flex; justify-content: center; }
-.clip img {
-  width: min(100%, 880px); height: clamp(160px, 38vh, 420px); object-fit: cover;
-  -webkit-mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
-    linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent);
-  mask-composite: intersect;
-}
 
 section { padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 8vw, 96px); }
 
@@ -131,9 +120,10 @@ footer a { color: inherit; }
   .top { padding: 12px 16px; }
   nav { gap: 20px; }
   nav a { font-size: .88rem; }
-  .intro { grid-template-columns: minmax(0, 1fr); justify-items: start; row-gap: 8px; }
-  .morph { width: 140px; }
-  .clip img { max-height: 42vw; }
+  .intro { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 20px; text-align: center; }
+  .morph-stage { height: min(42vh, 300px); }
+  .go { justify-content: center; }
+  .lede { margin-left: auto; margin-right: auto; }
   .stage { height: min(42vh, 340px); }
 }
 @media (prefers-reduced-motion: reduce) {
