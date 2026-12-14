@@ -74,7 +74,7 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 .intro .lede {
   margin-top: 22px; margin-left: auto; margin-right: auto;
   font-family: var(--mono); font-weight: 400;
-  font-size: clamp(.92rem, 1.5vw, 1.05rem); line-height: 1.55;
+  font-size: clamp(.78rem, 1.15vw, .88rem); line-height: 1.55;
   letter-spacing: -.01em; max-width: 28em;
 }
 .go { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; justify-content: center; }
