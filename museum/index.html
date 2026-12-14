@@ -6,104 +6,69 @@
 <title>The Ideal Is Made Up</title>
 <meta name="description" content="A walkable virtual museum of women's body ideals, 1600 to 2030.">
 <meta property="og:image" content="../assets/img/og.jpg">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23d23c2c'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23141414'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=Space+Grotesk:wght@400;700&family=Space+Mono:wght@400&display=swap" rel="stylesheet">
 <style>
-  :root { --ink:#000; --paper:#fff; --mute:#000; }
+  :root { --ink:#141414; --paper:#ffffff; --mute:#6d6a64; --line:rgba(20,20,20,.14);
+    --display:'Inter Tight','Helvetica Neue',Arial,sans-serif; --mono:'Space Mono',ui-monospace,Menlo,monospace; }
   * { box-sizing:border-box; margin:0; padding:0; }
   html, body { height:100%; overflow:hidden; background:#111; color:var(--ink);
-    font-family:"Space Grotesk","Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing:antialiased; }
+    font-family:var(--display); font-weight:400; -webkit-font-smoothing:antialiased; }
   canvas#view { position:fixed; inset:0; width:100%; height:100%; display:block; touch-action:none; }
 
   /* intro / loading */
   #intro { position:fixed; inset:0; background:var(--paper); display:flex; flex-direction:column;
     align-items:center; justify-content:center; gap:28px; z-index:20; transition:opacity .8s; text-align:center; padding:24px; }
   #intro.hide { opacity:0; pointer-events:none; }
-  #intro h1 { font-weight:700; font-size:clamp(40px,8vw,104px); line-height:.9; letter-spacing:-.045em; text-transform:uppercase; }
-  #intro p { font-size:17px; max-width:460px; line-height:1.4; }
-  #bar { width:260px; height:10px; border:2px solid #000; }
+  #intro h1 { font-weight:300; font-size:clamp(2.4rem,6vw,4.2rem); line-height:1.02; letter-spacing:-.03em; }
+  #intro p { font-size:clamp(.95rem,1.5vw,1.05rem); max-width:28em; line-height:1.6; }
+  #bar { width:160px; height:1px; background:var(--line); }
   #bar i { display:block; height:100%; width:0; background:var(--ink); transition:width .2s; }
-  #enter { border:2px solid #000; background:#000; color:#fff; padding:14px 34px; font:13px 'Space Mono', monospace;
-    text-transform:uppercase; cursor:pointer; opacity:.25; pointer-events:none; transition:opacity .4s; }
+  #enter { border:0; border-bottom:1px solid rgba(20,20,20,.35); background:none; padding:0 0 2px; font:inherit; font-size:1rem;
+    cursor:pointer; opacity:.25; pointer-events:none; transition:opacity .4s, border-color .2s; color:var(--ink); }
   #enter.ready { opacity:1; pointer-events:auto; }
-  #enter:hover { background:#fff; color:#000; }
-  .keys { font:12px 'Space Mono', monospace; text-transform:uppercase; }
+  #enter:hover { border-bottom-color:var(--ink); }
+  .keys { font-family:var(--mono); font-size:.72rem; color:var(--mute); }
 
   /* era card */
-  #card { position:fixed; left:24px; bottom:24px; max-width:360px; background:#fff; border:2px solid #000; padding:20px 22px; z-index:10;
+  #card { position:fixed; left:24px; bottom:24px; max-width:320px; background:var(--paper); padding:18px 0 0; z-index:10;
+    border-top:1px solid var(--ink);
     opacity:0; transform:translateY(8px); transition:opacity .5s, transform .5s; pointer-events:none; }
   #card.on { opacity:1; transform:none; }
-  #card .y { font:12px 'Space Mono', monospace; text-transform:uppercase; }
-  #card h2 { font-weight:700; font-size:26px; line-height:1; letter-spacing:-.02em; text-transform:uppercase; margin:6px 0 12px; }
-  #card p { font-size:14px; line-height:1.55; }
+  #card .y { font-family:var(--mono); font-size:.72rem; color:var(--mute); }
+  #card h2 { font-weight:300; font-size:1.6rem; letter-spacing:-.02em; margin:2px 0 8px; }
+  #card p { font-size:.9rem; line-height:1.55; }
 
   /* sliders (YOU room) */
-  #sliders { position:fixed; right:24px; bottom:24px; width:270px; background:#fff; border:2px solid #000; padding:18px 20px; z-index:11;
+  #sliders { position:fixed; right:24px; bottom:24px; width:240px; background:var(--paper); padding:14px 0 0; z-index:11;
+    border-top:1px solid var(--ink);
     opacity:0; pointer-events:none; transition:opacity .5s; }
   #sliders.on { opacity:1; pointer-events:auto; }
-  #sliders h3 { font:700 13px 'Space Mono', monospace; text-transform:uppercase; margin-bottom:12px; }
-  #sliders label { display:flex; justify-content:space-between; font:12px 'Space Mono', monospace; text-transform:uppercase; margin-top:10px; }
-  #sliders input { width:100%; accent-color:#000; }
-  #sliders .hint { font-size:11px; color:var(--mute); margin-top:12px; }
+  #sliders h3 { font-weight:400; font-family:var(--mono); font-size:.72rem; margin-bottom:10px; }
+  #sliders label { display:flex; justify-content:space-between; font-family:var(--mono); font-size:.72rem; color:var(--mute); margin-top:10px; }
+  #sliders input { width:100%; accent-color:#141414; }
+  #sliders .hint { font-family:var(--mono); font-size:.68rem; line-height:1.5; color:var(--mute); margin-top:12px; }
 
   /* minimap + hint */
   #map { position:fixed; right:24px; top:24px; width:120px; height:120px; z-index:10; opacity:.9; }
-  #home { position:fixed; left:20px; top:18px; z-index:25; color:#000; font:13px 'Space Mono', monospace; text-transform:uppercase;
-    text-decoration:none; background:#fff; border:2px solid #000; padding:8px 14px; }
-  #home:hover { background:#000; color:#fff; }
-  #hint { position:fixed; left:50%; top:22px; transform:translateX(-50%); color:#fff; font:12px 'Space Mono', monospace;
-    text-transform:uppercase; background:#000; padding:8px 14px; z-index:10;
+  #home { position:fixed; left:24px; top:20px; z-index:25; color:var(--ink); font:inherit; font-size:.95rem; text-decoration:none;
+    background:var(--paper); padding:6px 0; border-bottom:1px solid rgba(20,20,20,.35); }
+  #home:hover { border-bottom-color:var(--ink); }
+  #hint { position:fixed; left:50%; top:22px; transform:translateX(-50%); color:#fff; font-family:var(--mono); font-size:.72rem;
+    background:rgba(0,0,0,.4); padding:6px 12px; z-index:10;
     transition:opacity .6s; pointer-events:none; }
   #hint.off { opacity:0; }
 
   /* touch controls */
   #stick { position:fixed; left:28px; bottom:28px; width:110px; height:110px; border-radius:50%;
     border:1px solid rgba(255,255,255,.5); z-index:12; display:none; touch-action:none; }
-  #stick i { position:absolute; left:35px; top:35px; width:40px; height:40px; border-radius:50%; background:#fff; border:2px solid #000; }
+  #stick i { position:absolute; left:35px; top:35px; width:40px; height:40px; border-radius:50%; background:rgba(255,255,255,.75); }
   body.touch #stick { display:block; }
   body.touch #card { left:16px; right:16px; bottom:156px; max-width:none; }
   body.touch #sliders { right:16px; left:auto; bottom:156px; width:220px; }
   body.touch #map { width:90px; height:90px; right:16px; top:16px; }
-
-  /* ---- layout fixes: every panel stays inside the screen ---- */
-  #card { transform:none !important; transition:opacity .4s; width:min(360px, calc(100vw - 48px)); max-width:none;
-    max-height:calc(100vh - 48px); overflow-y:auto; }
-  #sliders { top:164px; bottom:auto; transition:opacity .4s; max-height:calc(100vh - 188px); overflow-y:auto; }
-  #sliders input { display:block; width:100%; margin:4px 0 0; height:24px; }
-  #sliders label span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  #map { opacity:1; }
-
-  /* phones and tablets */
-  body.touch #home { left:12px; top:12px; }
-  body.touch #map { width:76px; height:76px; right:12px; top:12px; }
-  body.touch #stick { width:120px; height:120px; left:20px; bottom:20px; background:rgba(255,255,255,.3); border:2px solid #000; }
-  body.touch #stick i { left:38px; top:38px; }
-  body.touch #card { left:12px; right:auto; top:60px; bottom:auto; width:calc(100vw - 112px); max-width:420px;
-    padding:12px 14px; max-height:34vh; }
-  body.touch #card h2 { font-size:20px; margin:4px 0 6px; }
-  body.touch #card p { font-size:13px; line-height:1.45; }
-  body.touch #sliders { left:auto; right:12px; top:auto; bottom:20px; width:calc(100vw - 172px); max-width:300px;
-    max-height:calc(66vh - 100px); padding:12px 14px; }
-  body.touch #sliders h3 { margin-bottom:4px; }
-  body.touch #sliders label { margin-top:6px; font-size:11px; }
-  body.touch #sliders .hint { display:none; }
-  @media (orientation: landscape) and (max-height: 520px) {
-    body.touch #card { width:min(380px, 46vw); max-height:calc(100vh - 210px); }
-    body.touch #sliders { top:100px; bottom:12px; max-height:none; width:min(280px, 40vw); }
-  }
-  #intro .keys { padding:0 16px; }
-  #sound { position:fixed; left:112px; top:18px; z-index:25; font:13px 'Space Mono', monospace; text-transform:uppercase;
-    background:rgba(255,255,255,.97); color:#000; border:2px solid #000; padding:8px 14px; cursor:pointer; }
-  #sound:hover { background:#000; color:#fff; }
-  body.touch #sound { left:auto; right:100px; top:12px; padding:8px 10px; font-size:12px; }
-  /* never fully opaque: avoids a compositor bug that blanks the 3D view behind panels */
-  #card, #sliders, #home { background:rgba(255,255,255,.97); }
-  @media (orientation: landscape) and (max-height: 520px) {
-    body.touch #sliders { padding:10px 12px; }
-    body.touch #sliders label { margin-top:4px; }
-    body.touch #sliders input { height:18px; margin-top:2px; }
-  }
 </style>
 <script type="importmap">
 { "imports": { "three": "./lib/three.module.js", "three/addons/": "./lib/addons/" } }
@@ -112,14 +77,13 @@
 <body>
 <canvas id="view"></canvas>
 <a id="home" href="../">← Home</a>
-<button id="sound" type="button">Sound on</button>
 
 <div id="intro">
-  <h1>The ideal<br>is made up</h1>
+  <h1>The Ideal Is Made Up</h1>
   <p>A museum of women's body ideals, from 1600 to 2030.<br>The same body, reshaped by every era.</p>
   <div id="bar"><i></i></div>
   <button id="enter">Enter</button>
-  <div class="keys" id="keys">W A S D to walk · mouse to look · Shift to walk faster · M for sound</div>
+  <div class="keys" id="keys">W A S D to walk · mouse to look · Shift to walk faster</div>
 </div>
 
 <div id="hint">Click to look around · Esc to release</div>
