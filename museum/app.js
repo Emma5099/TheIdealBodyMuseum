@@ -399,11 +399,6 @@ function buildSliders() {
   }
 }
 
-// ---------- sound button ----------
-const soundBtn = document.getElementById('sound');
-function toggleSound() { try { audio.start(); } catch (err) {} soundBtn.textContent = audio.toggle() ? 'Sound on' : 'Sound off'; }
-soundBtn?.addEventListener('click', (e) => { e.stopPropagation(); toggleSound(); });
-addEventListener('keydown', (e) => { if (e.code === 'KeyM' && entered) toggleSound(); });
 
 // ---------- input ----------
 const keys = {};
@@ -421,7 +416,6 @@ let entered = false;
 enterBtn.addEventListener('click', () => {
   document.getElementById('intro').classList.add('hide');
   entered = true;
-  try { audio.start(); } catch (e) {}
   if (!isTouch) lockMouse();
   updateFeed();
 });
@@ -517,7 +511,7 @@ function step(dt) {
   const moved = Math.hypot(dx, dz);
   if (moved > 0.0005) {
     stepPhase += moved / 0.72 * Math.PI;                    // one step every ~72 cm
-    if (stepPhase > Math.PI) { stepPhase -= Math.PI; audio.step(moved / dt); }
+    if (stepPhase > Math.PI) { stepPhase -= Math.PI; }
     bob += (Math.abs(Math.sin(stepPhase)) * 0.035 - bob) * Math.min(1, dt * 12);
   } else bob *= 1 - Math.min(1, dt * 6);
 }
@@ -563,60 +557,6 @@ function drawMap() {
   mc.beginPath(); mc.moveTo(px, pz); mc.lineTo(px - Math.sin(player.yaw) * 18, pz - Math.cos(player.yaw) * 18); mc.stroke();
 }
 
-// ---------- sound: footsteps on wood, gallery room tone, the feed's murmur ----------
-const audio = (() => {
-  let ctx = null, master, reverb, feedGain, on = true;
-  function noiseBuffer(sec, color) {
-    const b = ctx.createBuffer(1, ctx.sampleRate * sec, ctx.sampleRate), d = b.getChannelData(0);
-    let last = 0;
-    for (let i = 0; i < d.length; i++) { const w = Math.random() * 2 - 1; last = color ? (last + 0.02 * w) / 1.02 : w; d[i] = color ? last * 3.5 : w; }
-    return b;
-  }
-  function start() {
-    if (ctx) return;
-    ctx = new (window.AudioContext || window.webkitAudioContext)();
-    master = ctx.createGain(); master.gain.value = 0.9; master.connect(ctx.destination);
-    // a gallery-sized reverb, made from decaying noise
-    reverb = ctx.createConvolver();
-    const ir = ctx.createBuffer(2, ctx.sampleRate * 1.8, ctx.sampleRate);
-    for (let ch = 0; ch < 2; ch++) { const d = ir.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / d.length, 3.2); }
-    reverb.buffer = ir;
-    const wet = ctx.createGain(); wet.gain.value = 0.35; reverb.connect(wet).connect(master);
-    // room tone: very quiet low hum of air
-    const tone = ctx.createBufferSource(); tone.buffer = noiseBuffer(4, true); tone.loop = true;
-    const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 220;
-    const tg = ctx.createGain(); tg.gain.value = 0.05;
-    tone.connect(lp).connect(tg).connect(master); tone.start();
-    // the feed: muffled voices-like murmur, louder near the 2020s phone wall
-    const feed = ctx.createBufferSource(); feed.buffer = noiseBuffer(3, false); feed.loop = true;
-    const bp = ctx.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 650; bp.Q.value = 1.2;
-    const lfo = ctx.createOscillator(); lfo.frequency.value = 5.5; const lfoG = ctx.createGain(); lfoG.gain.value = 250;
-    lfo.connect(lfoG).connect(bp.frequency); lfo.start();
-    feedGain = ctx.createGain(); feedGain.gain.value = 0;
-    feed.connect(bp).connect(feedGain); feedGain.connect(master); feedGain.connect(reverb); feed.start();
-  }
-  function step(speed) {
-    if (!ctx || !on) return;
-    const t = ctx.currentTime, v = Math.min(1, 0.45 + speed * 0.18);
-    const src = ctx.createBufferSource(); src.buffer = stepBuf || (stepBuf = noiseBuffer(0.12, false));
-    src.playbackRate.value = 0.85 + Math.random() * 0.3;
-    const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = 700 + Math.random() * 300;
-    const g = ctx.createGain(); g.gain.setValueAtTime(0.22 * v, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.12);
-    src.connect(f).connect(g); g.connect(master); g.connect(reverb); src.start(t);
-    const o = ctx.createOscillator(); o.frequency.setValueAtTime(150 + Math.random() * 30, t); o.frequency.exponentialRampToValueAtTime(70, t + 0.08);
-    const og = ctx.createGain(); og.gain.setValueAtTime(0.16 * v, t); og.gain.exponentialRampToValueAtTime(0.001, t + 0.1);
-    o.connect(og); og.connect(master); og.connect(reverb); o.start(t); o.stop(t + 0.12);
-  }
-  let stepBuf = null;
-  function update() {
-    if (!ctx || !feedGain) return;
-    const era = ERAS.find((e) => e.tag === FEED.tag);
-    const d = era?.center ? Math.hypot(player.x - era.center.x, player.z - era.center.z) : 99;
-    feedGain.gain.setTargetAtTime(on ? Math.max(0, 1 - d / 8) * 0.09 : 0, ctx.currentTime, 0.4);
-  }
-  function toggle() { on = !on; if (master) master.gain.setTargetAtTime(on ? 0.9 : 0, ctx.currentTime, 0.1); return on; }
-  return { start, step, update, toggle };
-})();
 
 // ---------- post-processing (computers only) ----------
 let composer = null;
@@ -679,7 +619,7 @@ renderer.setAnimationLoop(() => {
   if (entered) step(dt);
   camera.position.set(player.x, EYE + bob - 0.015, player.z);
   camera.rotation.set(player.pitch, player.yaw, Math.sin(stepPhase) * bob * 0.06);
-  if ((frame++ & 7) === 0) { updateUI(); updateFeed(); updateShadows(); audio.update(); }
+  if ((frame++ & 7) === 0) { updateUI(); updateFeed(); updateShadows(); }
   autoQuality(now);
   drawMap();
   if (composer) { composer.passes[composer.passes.length - 1].uniforms.time.value = now * 0.001; composer.render(); }
