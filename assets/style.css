@@ -132,3 +132,16 @@ footer a { color: inherit; }
   .morph-stage img { display: none; }
   .morph-stage img.is-on { display: block; position: static; }
 }
+
+/* about: process video */
+.prose .process { margin: 28px 0 8px; max-width: 280px; }
+.prose .process video {
+  width: 100%; height: auto; background: var(--tile);
+  aspect-ratio: 9 / 16; object-fit: cover;
+}
+.prose .process figcaption {
+  margin-top: 10px; font-family: var(--mono); font-size: .75rem; color: var(--mute);
+}
+@media (max-width: 760px) {
+  .prose .process { max-width: min(280px, 70vw); margin-inline: auto; }
+}
