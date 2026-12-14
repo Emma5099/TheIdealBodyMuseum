@@ -50,18 +50,17 @@ p a, li a, dd a, .go a, .miss a {
 p a:hover, li a:hover, dd a:hover, .go a:hover, .miss a:hover { text-decoration-color: var(--ink); }
 a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 
-/* home: one body, the year under it, the sentence beside it */
+/* home: centered body, description and CTA below */
 .home { justify-content: center; }
 .home .page {
   width: min(var(--max), 100%); margin: 0 auto; padding: 0 max(16px, 5vw);
 }
-.home h1 { font-size: clamp(2.2rem, 4.6vw, 3.8rem); }
 .intro {
-  display: grid; grid-template-columns: auto minmax(0, 1fr);
-  align-items: center; column-gap: clamp(28px, 5vw, 80px);
+  display: flex; flex-direction: column; align-items: center;
+  text-align: center; max-width: 34em; margin: 0 auto;
 }
 .morph { margin: 0; }
-.morph-stage { position: relative; height: min(52vh, 420px); aspect-ratio: 420 / 670; }
+.morph-stage { position: relative; height: min(52vh, 420px); aspect-ratio: 420 / 670; margin: 0 auto; }
 .morph-stage img {
   position: absolute; inset: 0; width: 100%; height: 100%;
   object-fit: contain; object-position: center bottom;
@@ -72,7 +71,8 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   margin-top: 10px; text-align: center;
   font-family: var(--mono); font-size: .75rem; color: var(--mute);
 }
-.go { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; }
+.intro .lede { margin-top: 22px; margin-left: auto; margin-right: auto; }
+.go { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; justify-content: center; }
 .go a { text-decoration: none; border-bottom: 1px solid rgba(20, 20, 20, .35); padding-bottom: 1px; }
 .go a:hover { border-bottom-color: var(--ink); }
 
@@ -141,10 +141,7 @@ footer a { color: inherit; }
   .top { padding: 12px 16px; }
   nav { gap: 20px; }
   nav a { font-size: .88rem; }
-  .intro { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 20px; text-align: center; }
   .morph-stage { height: min(42vh, 300px); }
-  .go { justify-content: center; }
-  .lede { margin-left: auto; margin-right: auto; }
   .stage { height: min(42vh, 340px); }
 }
 @media (prefers-reduced-motion: reduce) {
