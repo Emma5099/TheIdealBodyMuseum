@@ -71,9 +71,17 @@ a:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   margin-top: 10px; text-align: center;
   font-family: var(--mono); font-size: .75rem; color: var(--mute);
 }
-.intro .lede { margin-top: 22px; margin-left: auto; margin-right: auto; }
-.go { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 18px; justify-content: center; }
-.go a { text-decoration: none; border-bottom: 1px solid rgba(20, 20, 20, .35); padding-bottom: 1px; }
+.intro .lede {
+  margin-top: 22px; margin-left: auto; margin-right: auto;
+  font-family: var(--mono); font-weight: 400;
+  font-size: clamp(.92rem, 1.5vw, 1.05rem); line-height: 1.55;
+  letter-spacing: -.01em; max-width: 28em;
+}
+.go { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; justify-content: center; }
+.go a {
+  text-decoration: none; border-bottom: 1.5px solid rgba(20, 20, 20, .55); padding-bottom: 2px;
+  font-family: var(--body); font-weight: 700; font-size: 1.05rem; letter-spacing: .01em;
+}
 .go a:hover { border-bottom-color: var(--ink); }
 
 section { padding: clamp(28px, 6vw, 72px) 0 clamp(48px, 8vw, 96px); }
